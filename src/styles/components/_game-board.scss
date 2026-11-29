@@ -22,7 +22,7 @@
     display: grid;
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
 
-    gap: f.pixel-to-rem(2);
+    gap: f.pixel-to-rem(8);
     width: calc(100% - #{f.pixel-to-rem(32)});
     max-width: f.pixel-to-rem(750);
     margin: f.pixel-to-rem(54) auto 0;
@@ -48,7 +48,7 @@
     }
 
     &[data-size="small"] {
-      gap: f.pixel-to-rem(2);
+      gap: f.pixel-to-rem(8);
       max-width: f.pixel-to-rem(528);
     }
 
