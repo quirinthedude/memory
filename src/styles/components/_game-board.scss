@@ -48,7 +48,7 @@
     }
 
     &[data-size="small"] {
-      gap: f.pixel-to-rem(8);
+      gap: f.pixel-to-rem(16);
       max-width: f.pixel-to-rem(528);
     }
 

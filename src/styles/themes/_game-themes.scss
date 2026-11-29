@@ -2,6 +2,8 @@
 
 .game {
   --card-ratio: 1 / 1;
+  min-height: 100svh;
+  display: flow-root;
   // Standard-Theme: Code Vibes
   --theme-bg: #303131;
   --theme-card-back: #27b89d;
@@ -10,13 +12,14 @@
 
   &[data-theme="gaming"] {
     --card-ratio: 7 / 8;
-    --theme-bg: #215c78;
+    --theme-bg: #294f60;
+    background: var(--theme-bg);
     --theme-card-back: #be145e;
     --theme-card-front: #ffffff;
     --theme-text: #ffffff;
 
     .game-board__face {
-      filter: drop-shadow(6px 6px 6px rgb(0 0 0 /25%));
+      filter: drop-shadow(6px 6px 6px rgb(0 0 0 /55%));
     }
   }
 
