@@ -74,6 +74,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 
     width: 2.25rem;
     height: 2.25rem;
@@ -134,6 +135,7 @@
     }
 
     &__current {
+      // Das Grid-Item darf schrumpfen; der Text kann dann umbrechen.
       min-width: 0;
     }
   }
