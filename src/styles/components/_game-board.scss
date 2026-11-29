@@ -1,6 +1,7 @@
 @use "../abstracts/function" as f;
 @use "../abstracts/mixins" as mx;
 .game {
+  min-height: 100svh;
   &--gaming {
     background: #294f60;
   }
@@ -21,13 +22,13 @@
     display: grid;
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
 
-    gap: f.pixel-to-rem(6);
+    gap: f.pixel-to-rem(2);
     width: calc(100% - #{f.pixel-to-rem(32)});
     max-width: f.pixel-to-rem(750);
     margin: f.pixel-to-rem(54) auto 0;
 
     &__card {
-      aspect-ratio: 1;
+      aspect-ratio: var(--card-ratio, 1);
       padding: 0;
       border: 0;
       cursor: pointer;
@@ -47,7 +48,7 @@
     }
 
     &[data-size="small"] {
-      gap: f.pixel-to-rem(16);
+      gap: f.pixel-to-rem(2);
       max-width: f.pixel-to-rem(528);
     }
 

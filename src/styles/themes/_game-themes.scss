@@ -1,6 +1,7 @@
 @use "../abstracts/tokens" as t;
 
 .game {
+  --card-ratio: 1 / 1;
   // Standard-Theme: Code Vibes
   --theme-bg: #303131;
   --theme-card-back: #27b89d;
@@ -8,13 +9,19 @@
   --theme-text: #ffffff;
 
   &[data-theme="gaming"] {
+    --card-ratio: 43 / 48;
     --theme-bg: #215c78;
     --theme-card-back: #be145e;
     --theme-card-front: #ffffff;
     --theme-text: #ffffff;
   }
+
   &[data-theme="code-vibes"] {
     background: t.$home-bg;
     min-height: 100svh;
+  }
+
+  &[data-theme="da-projects"] {
+    --card-ratio: 6 / 5;
   }
 }
