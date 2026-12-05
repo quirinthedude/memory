@@ -18,10 +18,17 @@ const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
   "code-vibes": { blue: null, orange: null, draw: codeVibesScales },
   gaming: { blue: gamingTrophy, orange: gamingTrophy, draw: gamingScales },
   "da-projects": { blue: daBlueWinner, orange: daOrangeWinner, draw: daScales },
-  foods: { blue: foodsBlueWinner, orange: foodsOrangeWinner, draw: foodsScales },
+  foods: {
+    blue: foodsBlueWinner,
+    orange: foodsOrangeWinner,
+    draw: foodsScales,
+  },
 };
 
-export function getGameOutcome(state: GameState, players: GameSettings["players"]): GameOutcome {
+export function getGameOutcome(
+  state: GameState,
+  players: GameSettings["players"],
+): GameOutcome {
   if (players === 1) return "solo";
   if (state.scores.blue === state.scores.orange) return "draw";
   return state.scores.blue > state.scores.orange ? "blue" : "orange";
@@ -30,7 +37,7 @@ export function getGameOutcome(state: GameState, players: GameSettings["players"
 export class ResultScreen {
   private timer: number | null = null;
 
-  constructor(private container: HTMLElement) {}
+  constructor(private readonly container: HTMLElement) {}
 
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
     this.dispose();
@@ -55,14 +62,21 @@ export class ResultScreen {
       this.timer = null;
       const outcome = getGameOutcome(state, settings.players);
       const isWinner = outcome === "blue" || outcome === "orange";
-      const lead = isWinner ? "The winner is" : outcome === "draw" ? "It’s a" : "All pairs found";
+      const lead = isWinner
+        ? "The winner is"
+        : outcome === "draw"
+          ? "It’s a"
+          : "All pairs found";
       const winnerName = outcome === "blue" ? "Blue" : "Orange";
       const title = isWinner
         ? settings.theme === "code-vibes"
           ? `${winnerName.toUpperCase()} PLAYER`
           : `${winnerName} Player`
-        : outcome === "draw" ? "DRAW" : "Game complete";
-      const image = outcome === "solo" ? null : decorations[settings.theme][outcome];
+        : outcome === "draw"
+          ? "DRAW"
+          : "Game complete";
+      const image =
+        outcome === "solo" ? null : decorations[settings.theme][outcome];
       const decoration = image
         ? `<img class="result__decoration" src="${image}" alt="" aria-hidden="true">`
         : isWinner && settings.theme === "code-vibes"
@@ -79,7 +93,9 @@ export class ResultScreen {
           <button class="result__back" type="button">${settings.theme === "code-vibes" ? "Back to start" : "Home"}</button>
         </div>
       `;
-      this.container.querySelector<HTMLButtonElement>(".result__back")?.addEventListener("click", onBack);
+      this.container
+        .querySelector<HTMLButtonElement>(".result__back")
+        ?.addEventListener("click", onBack);
       this.focusTitle();
     }, 1800);
   }
