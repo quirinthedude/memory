@@ -1,4 +1,4 @@
-import type { GameState, PlayerId } from "../game/types";
+import type { GameState, PlayerId, Scores } from "../game/types";
 import type { GameSettings, Theme } from "./settings";
 import confetti from "../assets/icons/code_vibes/Confetti.svg?url&no-inline";
 import codeVibesScales from "../assets/icons/code_vibes/Scale-cyan.svg?url&no-inline";
@@ -26,7 +26,7 @@ const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
 };
 
 export function getGameOutcome(
-  scores: GameState["scores"],
+  scores: Scores,
   players: GameSettings["players"],
 ): GameOutcome {
   if (players === 1) return "solo";

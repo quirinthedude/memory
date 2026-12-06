@@ -27,8 +27,8 @@ export interface MemoryCard {
 
 export interface GameState {
   cards: MemoryCard[];
-  currentPlayer: "blue" | "orange";
-  scores: Record<"blue" | "orange", number>;
+  currentPlayer: PlayerId;
+  scores: Scores;
   flippedCards: number[];
   isLocked: boolean;
 }
