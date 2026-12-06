@@ -23,6 +23,13 @@ const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
     draw: foodsScales,
   },
 };
+
+const outcomeLeads: Record<GameOutcome, string> = {
+  blue: "The winner is",
+  orange: "The winner is",
+  draw: "It's a",
+  solo: "All pairs found",
+};
 export class ResultScreen {
   private timer: number | null = null;
 
@@ -38,11 +45,7 @@ export class ResultScreen {
     this.timer = window.setTimeout(() => {
       this.timer = null;
       const isWinner = outcome === "blue" || outcome === "orange";
-      const lead = isWinner
-        ? "The winner is"
-        : outcome === "draw"
-          ? "It’s a"
-          : "All pairs found";
+      const lead = outcomeLeads[outcome];
       const winnerName = outcome === "blue" ? "Blue" : "Orange";
       const title = isWinner
         ? settings.theme === "code-vibes"
