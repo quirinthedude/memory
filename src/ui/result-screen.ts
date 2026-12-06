@@ -1,4 +1,4 @@
-import type { GameState, PlayerId } from "../game/types";
+import type { GameState, PlayerId, Scores } from "../game/types";
 import type { GameSettings, Theme } from "./settings";
 import confetti from "../assets/icons/code_vibes/Confetti.svg?url&no-inline";
 import codeVibesScales from "../assets/icons/code_vibes/Scale-cyan.svg?url&no-inline";
@@ -96,7 +96,7 @@ export class ResultScreen {
   }
 }
 
-function renderGameOver(scores: any) {
+function renderGameOver(scores: Scores): string {
   return `
       <div class="result__content" aria-live="polite">
         <h1 class="result__title" tabindex="-1">Game over</h1>
