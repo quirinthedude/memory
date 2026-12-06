@@ -10,7 +10,7 @@ import daScales from "../assets/icons/da_projects/Scale-DA.svg?url&no-inline";
 import foodsBlueWinner from "../assets/icons/food/winner-blue-food.svg?url&no-inline";
 import foodsOrangeWinner from "../assets/icons/food/winner-orange-food.svg?url&no-inline";
 import foodsScales from "../assets/icons/food/scale-food.svg?url&no-inline";
-import { getGameOutcome } from "../game/outcome";
+import { getGameOutcome, type GameOutcome } from "../game/outcome";
 
 const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
   // Figma has no Code Vibes winner SVG yet; CSS keeps the existing pawn approximation.
@@ -29,14 +29,14 @@ export class ResultScreen {
   constructor(private readonly container: HTMLElement) {}
 
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
+    const outcome = getGameOutcome(state.scores, settings.players);
     this.dispose();
-    this.initializeView(state, settings);
+    this.initializeView(settings.theme, outcome);
     this.container.innerHTML = renderGameOver(state.scores);
     this.focusTitle();
 
     this.timer = window.setTimeout(() => {
       this.timer = null;
-      const outcome = getGameOutcome(state.scores, settings.players);
       const isWinner = outcome === "blue" || outcome === "orange";
       const lead = isWinner
         ? "The winner is"
@@ -86,13 +86,10 @@ export class ResultScreen {
     this.container.querySelector<HTMLElement>(".result__title")?.focus();
   }
 
-  private initializeView(state: GameState, settings: GameSettings): void {
-    this.container.dataset.theme = settings.theme;
+  private initializeView(theme: Theme, outcome: GameOutcome): void {
+    this.container.dataset.theme = theme;
     this.container.dataset.phase = "game-over";
-    this.container.dataset.outcome = getGameOutcome(
-      state.scores,
-      settings.players,
-    );
+    this.container.dataset.outcome = outcome;
   }
 }
 
