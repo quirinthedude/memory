@@ -1,4 +1,4 @@
-import type { GameState, PlayerId, Scores } from "../game/types";
+import type { GameState, PlayerId } from "../game/types";
 import type { GameSettings, Theme } from "./settings";
 import confetti from "../assets/icons/code_vibes/Confetti.svg?url&no-inline";
 import codeVibesScales from "../assets/icons/code_vibes/Scale-cyan.svg?url&no-inline";
@@ -30,12 +30,7 @@ export class ResultScreen {
 
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
     this.dispose();
-    this.container.dataset.theme = settings.theme;
-    this.container.dataset.phase = "game-over";
-    this.container.dataset.outcome = getGameOutcome(
-      state.scores,
-      settings.players,
-    );
+    this.initializeView(state, settings);
     this.container.innerHTML = `
       <div class="result__content" aria-live="polite">
         <h1 class="result__title" tabindex="-1">Game over</h1>
@@ -100,5 +95,14 @@ export class ResultScreen {
 
   private focusTitle(): void {
     this.container.querySelector<HTMLElement>(".result__title")?.focus();
+  }
+
+  private initializeView(state: GameState, settings: GameSettings): void {
+    this.container.dataset.theme = settings.theme;
+    this.container.dataset.phase = "game-over";
+    this.container.dataset.outcome = getGameOutcome(
+      state.scores,
+      settings.players,
+    );
   }
 }
