@@ -2,6 +2,10 @@ import type { GameSettings } from "../ui/settings";
 
 export type BoardSize = "small" | "medium" | "large";
 
+export type PlayerId = "blue" | "orange";
+
+export type Scores = Record<PlayerId, number>;
+
 export interface BoardConfig {
   rows: number;
   columns: number;
@@ -20,8 +24,6 @@ export interface MemoryCard {
   isFlipped: boolean;
   isMatched: boolean;
 }
-
-export type PlayerId = "blue" | "orange";
 
 export interface GameState {
   cards: MemoryCard[];
