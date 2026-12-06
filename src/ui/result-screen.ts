@@ -26,12 +26,12 @@ const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
 };
 
 export function getGameOutcome(
-  state: GameState,
+  scores: GameState["scores"],
   players: GameSettings["players"],
 ): GameOutcome {
   if (players === 1) return "solo";
-  if (state.scores.blue === state.scores.orange) return "draw";
-  return state.scores.blue > state.scores.orange ? "blue" : "orange";
+  if (scores.blue === scores.orange) return "draw";
+  return scores.blue > scores.orange ? "blue" : "orange";
 }
 
 export class ResultScreen {
@@ -43,7 +43,10 @@ export class ResultScreen {
     this.dispose();
     this.container.dataset.theme = settings.theme;
     this.container.dataset.phase = "game-over";
-    this.container.dataset.outcome = getGameOutcome(state, settings.players);
+    this.container.dataset.outcome = getGameOutcome(
+      state.scores,
+      settings.players,
+    );
     this.container.innerHTML = `
       <div class="result__content" aria-live="polite">
         <h1 class="result__title" tabindex="-1">Game over</h1>
@@ -60,7 +63,7 @@ export class ResultScreen {
 
     this.timer = window.setTimeout(() => {
       this.timer = null;
-      const outcome = getGameOutcome(state, settings.players);
+      const outcome = getGameOutcome(state.scores, settings.players);
       const isWinner = outcome === "blue" || outcome === "orange";
       const lead = isWinner
         ? "The winner is"
