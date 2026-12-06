@@ -116,7 +116,7 @@ function renderDecoration(outcome: GameOutcome, theme: Theme): string {
   const image = decorations[theme][outcome];
 
   if (image) {
-    return `<img class="result__decoration" src="${image}" alt="" aria-hidden="true"`;
+    return `<img class="result__decoration" src="${image}" alt="" aria-hidden="true">`;
   }
 
   if (theme === "code-vibes" && outcome !== "draw") {
