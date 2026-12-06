@@ -13,7 +13,6 @@ import foodsScales from "../assets/icons/food/scale-food.svg?url&no-inline";
 import { getGameOutcome, type GameOutcome } from "../game/outcome";
 
 const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
-  // Figma has no Code Vibes winner SVG yet; CSS keeps the existing pawn approximation.
   "code-vibes": { blue: null, orange: null, draw: codeVibesScales },
   gaming: { blue: gamingTrophy, orange: gamingTrophy, draw: gamingScales },
   "da-projects": { blue: daBlueWinner, orange: daOrangeWinner, draw: daScales },
@@ -47,13 +46,7 @@ export class ResultScreen {
       const isWinner = outcome === "blue" || outcome === "orange";
       const lead = outcomeLeads[outcome];
       const title = getOutcomeTitle(outcome, settings.theme);
-      const image =
-        outcome === "solo" ? null : decorations[settings.theme][outcome];
-      const decoration = image
-        ? `<img class="result__decoration" src="${image}" alt="" aria-hidden="true">`
-        : isWinner && settings.theme === "code-vibes"
-          ? '<span class="result__decoration result__decoration--pawn" aria-hidden="true"></span>'
-          : "";
+      const decoration = renderDecoration(outcome, settings.theme);
 
       this.container.dataset.phase = "outcome";
       this.container.innerHTML = `
@@ -115,4 +108,20 @@ function getOutcomeTitle(outcome: GameOutcome, theme: Theme): string {
   }
 
   return `${winnerName} Player`;
+}
+
+function renderDecoration(outcome: GameOutcome, theme: Theme): string {
+  if (outcome === "solo") return "";
+
+  const image = decorations[theme][outcome];
+
+  if (image) {
+    return `<img class="result__decoration" src="${image}" alt="" aria-hidden="true"`;
+  }
+
+  if (theme === "code-vibes" && outcome !== "draw") {
+    return `<span class="result__decoration result__decoration--pawn" aria-hidden="true"></span>`;
+  }
+
+  return "";
 }
