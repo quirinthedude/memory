@@ -31,18 +31,7 @@ export class ResultScreen {
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
     this.dispose();
     this.initializeView(state, settings);
-    this.container.innerHTML = `
-      <div class="result__content" aria-live="polite">
-        <h1 class="result__title" tabindex="-1">Game over</h1>
-        <div class="result__score-group">
-          <p class="result__score-label">Final score</p>
-          <div class="result__scores">
-            <span class="result__score result__score--blue">Blue <span>${state.scores.blue}</span></span>
-            <span class="result__score result__score--orange">Orange <span>${state.scores.orange}</span></span>
-          </div>
-        </div>
-      </div>
-    `;
+    this.container.innerHTML = renderGameOver(state.scores);
     this.focusTitle();
 
     this.timer = window.setTimeout(() => {
@@ -105,4 +94,19 @@ export class ResultScreen {
       settings.players,
     );
   }
+}
+
+function renderGameOver(scores: any) {
+  return `
+      <div class="result__content" aria-live="polite">
+        <h1 class="result__title" tabindex="-1">Game over</h1>
+        <div class="result__score-group">
+          <p class="result__score-label">Final score</p>
+          <div class="result__scores">
+            <span class="result__score result__score--blue">Blue <span>${scores.blue}</span></span>
+            <span class="result__score result__score--orange">Orange <span>${scores.orange}</span></span>
+          </div>
+        </div>
+      </div>
+    `;
 }
