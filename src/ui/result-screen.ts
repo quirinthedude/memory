@@ -46,14 +46,7 @@ export class ResultScreen {
       this.timer = null;
       const isWinner = outcome === "blue" || outcome === "orange";
       const lead = outcomeLeads[outcome];
-      const winnerName = outcome === "blue" ? "Blue" : "Orange";
-      const title = isWinner
-        ? settings.theme === "code-vibes"
-          ? `${winnerName.toUpperCase()} PLAYER`
-          : `${winnerName} Player`
-        : outcome === "draw"
-          ? "DRAW"
-          : "Game complete";
+      const title = getOutcomeTitle(outcome, settings.theme);
       const image =
         outcome === "solo" ? null : decorations[settings.theme][outcome];
       const decoration = image
@@ -109,4 +102,17 @@ function renderGameOver(scores: Scores): string {
         </div>
       </div>
     `;
+}
+
+function getOutcomeTitle(outcome: GameOutcome, theme: Theme): string {
+  if (outcome === "draw") return "DRAW";
+  if (outcome === "solo") return "Game complete";
+
+  const winnerName = outcome === "blue" ? "Blue" : "Orange";
+
+  if (theme === "code-vibes") {
+    return `${winnerName.toUpperCase()} PLAYER`;
+  }
+
+  return `${winnerName} Player`;
 }
