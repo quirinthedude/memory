@@ -10,8 +10,7 @@ import daScales from "../assets/icons/da_projects/Scale-DA.svg?url&no-inline";
 import foodsBlueWinner from "../assets/icons/food/winner-blue-food.svg?url&no-inline";
 import foodsOrangeWinner from "../assets/icons/food/winner-orange-food.svg?url&no-inline";
 import foodsScales from "../assets/icons/food/scale-food.svg?url&no-inline";
-
-export type GameOutcome = PlayerId | "draw" | "solo";
+import { getGameOutcome } from "../game/outcome";
 
 const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
   // Figma has no Code Vibes winner SVG yet; CSS keeps the existing pawn approximation.
@@ -24,16 +23,6 @@ const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
     draw: foodsScales,
   },
 };
-
-export function getGameOutcome(
-  scores: Scores,
-  players: GameSettings["players"],
-): GameOutcome {
-  if (players === 1) return "solo";
-  if (scores.blue === scores.orange) return "draw";
-  return scores.blue > scores.orange ? "blue" : "orange";
-}
-
 export class ResultScreen {
   private timer: number | null = null;
 
