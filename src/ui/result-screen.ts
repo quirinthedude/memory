@@ -32,7 +32,7 @@ const outcomeLeads: Record<GameOutcome, string> = {
 export class ResultScreen {
   private timer: number | null = null;
 
-  constructor(private readonly container: HTMLElement) {}
+  constructor(private readonly container: HTMLElement) { }
 
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
     const outcome = getGameOutcome(state.scores, settings.players);
@@ -41,16 +41,7 @@ export class ResultScreen {
     this.container.innerHTML = renderGameOver(state.scores);
     this.focusTitle();
 
-    this.timer = window.setTimeout(() => {
-      this.timer = null;
-
-      this.container.dataset.phase = "outcome";
-      this.container.innerHTML = renderOutcome(outcome, settings.theme);
-      this.container
-        .querySelector<HTMLButtonElement>(".result__back")
-        ?.addEventListener("click", onBack);
-      this.focusTitle();
-    }, 1800);
+    this.scheduleOutcome(outcome, settings.theme, onBack);
   }
 
   dispose(): void {
@@ -69,7 +60,19 @@ export class ResultScreen {
     this.container.dataset.outcome = outcome;
   }
 
-  private scheduleOutcome(outcome: GameOutcome, settings: GameSettings): void {}
+  private scheduleOutcome(outcome: GameOutcome, theme: Theme, onBack: () => void): void {
+    this.timer = window.setTimeout(() => {
+
+      this.timer = null;
+
+      this.container.dataset.phase = "outcome";
+      this.container.innerHTML = renderOutcome(outcome, theme);
+      this.container
+        .querySelector<HTMLButtonElement>(".result__back")
+        ?.addEventListener("click", onBack);
+      this.focusTitle();
+    }, 1800);
+  }
 }
 
 function renderGameOver(scores: Scores): string {
