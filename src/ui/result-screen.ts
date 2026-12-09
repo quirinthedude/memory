@@ -68,6 +68,8 @@ export class ResultScreen {
     this.container.dataset.phase = "game-over";
     this.container.dataset.outcome = outcome;
   }
+
+  private scheduleOutcome(outcome: GameOutcome, settings: GameSettings): void {}
 }
 
 function renderGameOver(scores: Scores): string {
