@@ -43,21 +43,9 @@ export class ResultScreen {
 
     this.timer = window.setTimeout(() => {
       this.timer = null;
-      const isWinner = outcome === "blue" || outcome === "orange";
-      const lead = outcomeLeads[outcome];
-      const title = getOutcomeTitle(outcome, settings.theme);
-      const decoration = renderDecoration(outcome, settings.theme);
 
       this.container.dataset.phase = "outcome";
-      this.container.innerHTML = `
-        <div class="result__content" aria-live="polite">
-          ${isWinner && settings.theme === "code-vibes" ? `<img class="result__confetti" src="${confetti}" alt="" aria-hidden="true">` : ""}
-          <p class="result__lead">${lead}</p>
-          <h1 class="result__title" tabindex="-1">${title}</h1>
-          ${decoration}
-          <button class="result__back" type="button">${settings.theme === "code-vibes" ? "Back to start" : "Home"}</button>
-        </div>
-      `;
+      this.container.innerHTML = renderOutcome(outcome, settings.theme);
       this.container
         .querySelector<HTMLButtonElement>(".result__back")
         ?.addEventListener("click", onBack);
@@ -124,4 +112,21 @@ function renderDecoration(outcome: GameOutcome, theme: Theme): string {
   }
 
   return "";
+}
+
+function renderOutcome(outcome: GameOutcome, theme: Theme): string {
+  const isWinner = outcome === "blue" || outcome === "orange";
+  const lead = outcomeLeads[outcome];
+  const title = getOutcomeTitle(outcome, theme);
+  const decoration = renderDecoration(outcome, theme);
+
+  return `
+        <div class="result__content" aria-live="polite">
+          ${isWinner && theme === "code-vibes" ? `<img class="result__confetti" src="${confetti}" alt="" aria-hidden="true">` : ""}
+          <p class="result__lead">${lead}</p>
+          <h1 class="result__title" tabindex="-1">${title}</h1>
+          ${decoration}
+          <button class="result__back" type="button">${theme === "code-vibes" ? "Back to start" : "Home"}</button>
+        </div>
+      `;
 }
