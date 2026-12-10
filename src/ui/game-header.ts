@@ -8,7 +8,11 @@ export interface GameHeaderState {
 export class GameHeader {
   private root: HTMLElement;
 
-  constructor(container: HTMLElement, theme: string, onExit: () => void) {
+  constructor(
+    container: HTMLElement,
+    theme: string,
+    onExit: (trigger: HTMLButtonElement) => void,
+  ) {
     container.innerHTML = `
       <header class="game-header" data-theme="${theme}">
         <div class="game-header__scores">
@@ -33,17 +37,15 @@ export class GameHeader {
           ></span>
         </div>
 
-        <button class="game-header__exit" type="button">
+        <button class="game-header__exit" type="button" aria-haspopup="dialog">
           Exit game
         </button>
       </header>
     `;
 
     this.root = container.querySelector<HTMLElement>(".game-header")!;
-    //
-    this.root
-      .querySelector<HTMLButtonElement>(".game-header__exit")!
-      .addEventListener("click", onExit);
+    const exit = this.root.querySelector<HTMLButtonElement>(".game-header__exit")!;
+    exit.addEventListener("click", () => onExit(exit));
   }
 
   update(state: GameHeaderState): void {

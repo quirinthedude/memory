@@ -6,5 +6,6 @@
 @use "./components/game-header";
 @use "./themes/header-themes";
 @use "components/game-board";
+@use "components/quit-dialog";
 @use "components/result";
 @use "themes/result-themes";

@@ -1,0 +1,173 @@
+@use "../abstracts/tokens" as t;
+
+.quit-dialog {
+  --quit-width: 28.5rem;
+  --quit-surface: #f0f6f9;
+  --quit-ink: #294f60;
+  --quit-title-size: 1.75rem;
+  --quit-actions-gap: 3.125rem;
+  --quit-button-height: 2.6875rem;
+  --quit-button-padding: 1.125rem;
+
+  position: fixed;
+  inset: 0;
+  inline-size: min(var(--quit-width), calc(100% - 2rem));
+  block-size: fit-content;
+  max-block-size: calc(100% - 2rem);
+  margin: auto;
+  padding-block: clamp(1.25rem, 6vh, 2.5rem);
+  padding-inline: clamp(1.25rem, 6vw, 2.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--quit-surface);
+  color: var(--quit-ink);
+  font-family: t.$font-family-da-projects;
+  font-weight: t.$font-bold;
+  text-align: center;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 45%);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.25rem, 0.85rem + 2vw, var(--quit-title-size));
+    line-height: 1.4286;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.5vw, t.$space-lg);
+    margin-block-start: clamp(1.25rem, 7vh, var(--quit-actions-gap));
+  }
+
+  &__button {
+    min-block-size: var(--quit-button-height);
+    max-inline-size: 100%;
+    padding: t.$space-sm var(--quit-button-padding);
+    border: 2px solid transparent;
+    border-radius: 0.625rem;
+    font: inherit;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(0.94);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--quit-ink);
+      outline-offset: 3px;
+    }
+  }
+
+  &[data-theme="da-projects"] {
+    .quit-dialog__button {
+      box-shadow: 2px 3px 5px rgb(0 0 0 / 20%);
+    }
+
+    .quit-dialog__button--resume {
+      background: #bfe5f2;
+      color: #1e7594;
+    }
+
+    .quit-dialog__button--quit {
+      background: #fd8a81;
+      color: t.$home-text;
+    }
+  }
+
+  &[data-theme="code-vibes"] {
+    --quit-width: 33.6875rem;
+    --quit-surface: #{t.$home-text};
+    --quit-ink: #{t.$home-bg};
+    --quit-title-size: 2rem;
+    --quit-actions-gap: 3.3125rem;
+    --quit-button-height: 3.625rem;
+    --quit-button-padding: 1.375rem;
+
+    border-radius: 0;
+    font-family: t.$font-family-display;
+
+    .quit-dialog__title {
+      line-height: 1.25;
+    }
+
+    .quit-dialog__button {
+      border-radius: 0;
+      font-size: 1.25rem;
+    }
+
+    .quit-dialog__button--resume {
+      background: #66cfbc;
+      color: t.$home-text;
+    }
+
+    .quit-dialog__button--quit {
+      border-color: #4dd5bc;
+      background: #edfbf9;
+      color: #4dd5bc;
+    }
+  }
+
+  &[data-theme="gaming"] {
+    --quit-width: 30.0625rem;
+    --quit-button-height: 2.75rem;
+
+    font-family: t.$font-family-gaming;
+
+    .quit-dialog__title {
+      letter-spacing: 0.035em;
+    }
+
+    .quit-dialog__button {
+      letter-spacing: 0.04em;
+    }
+
+    .quit-dialog__button--resume {
+      background: #ed1b76;
+      color: t.$home-text;
+    }
+
+    .quit-dialog__button--quit {
+      border-color: #e71c4f;
+      background: #efe4ee;
+      color: #ed1b76;
+    }
+  }
+
+  &[data-theme="foods"] {
+    --quit-surface: #f6f6f6;
+    --quit-ink: #a45212;
+    --quit-actions-gap: 3.0625rem;
+    --quit-button-height: 2.9375rem;
+
+    font-family: t.$font-family-delius-unicase;
+
+    .quit-dialog__title {
+      font-family: t.$font-family-klee-one;
+      font-weight: t.$font-regular;
+    }
+
+    .quit-dialog__button {
+      border-color: #f3832d;
+      border-radius: 0.75rem;
+    }
+
+    .quit-dialog__button--resume {
+      background: #ffab3e;
+      color: t.$home-text;
+    }
+
+    .quit-dialog__button--quit {
+      background: #fff9f2;
+      color: #f3832d;
+    }
+  }
+}
