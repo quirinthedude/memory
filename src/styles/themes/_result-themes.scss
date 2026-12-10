@@ -153,7 +153,7 @@
     }
   }
 
-  &[data-outcome="solo"] .result__title {
+  &[data-phase="outcome"][data-outcome="solo"] .result__title {
     color: #4dd5bc;
   }
 
@@ -257,17 +257,17 @@
     font-size: clamp(1.8rem, 4vw, 3.25rem);
   }
 
-  &[data-outcome="blue"] .result__title {
+  &[data-phase="outcome"][data-outcome="blue"] .result__title {
     color: #2bb1ff;
   }
-  &[data-outcome="orange"] .result__title {
+  &[data-phase="outcome"][data-outcome="orange"] .result__title {
     color: #f58e39;
   }
-  &[data-outcome="draw"] .result__title {
+  &[data-phase="outcome"][data-outcome="draw"] .result__title {
     color: #ed1b76;
     font-size: clamp(3.5rem, 7vw, 6.25rem);
   }
-  &[data-outcome="solo"] .result__title {
+  &[data-phase="outcome"][data-outcome="solo"] .result__title {
     color: #ed1b76;
   }
 
@@ -330,18 +330,18 @@
     font-size: clamp(2.5rem, 5vw, 4.5rem);
   }
 
-  &[data-outcome="blue"] .result__title {
+  &[data-phase="outcome"][data-outcome="blue"] .result__title {
     color: white;
   }
-  &[data-outcome="orange"] .result__title {
+  &[data-phase="outcome"][data-outcome="orange"] .result__title {
     color: white;
   }
-  &[data-outcome="draw"] .result__title {
+  &[data-phase="outcome"][data-outcome="draw"] .result__title {
     color: #fd5b4f;
     font-size: clamp(3.5rem, 7vw, 6.25rem);
     text-shadow: 2px 3px 0 white;
   }
-  &[data-outcome="solo"] .result__title {
+  &[data-phase="outcome"][data-outcome="solo"] .result__title {
     color: #fd5b4f;
   }
 }
@@ -414,11 +414,11 @@
     font-weight: t.$font-bold;
   }
 
-  &[data-outcome="draw"] .result__title {
+  &[data-phase="outcome"][data-outcome="draw"] .result__title {
     color: #f3832d;
     font-size: clamp(3.5rem, 7vw, 6.25rem);
   }
-  &[data-outcome="solo"] .result__title {
+  &[data-phase="outcome"][data-outcome="solo"] .result__title {
     color: #f3832d;
   }
 }
