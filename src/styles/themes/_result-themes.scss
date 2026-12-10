@@ -390,5 +390,6 @@
   }
   &[data-phase="outcome"][data-outcome="solo"] .result__title {
     color: #f3832d;
+    font-size: min(clamp(2.5rem, 5vw, 4.5rem), 12.5vw);
   }
 }
