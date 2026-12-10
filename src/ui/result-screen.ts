@@ -29,11 +29,22 @@ const outcomeLeads: Record<GameOutcome, string> = {
   draw: "It's a",
   solo: "All pairs found",
 };
+
+/**
+ * Manages the two-phase result screen and its lifecycle.
+ * Displays the final scores before presenting the game outcome.
+ */
 export class ResultScreen {
   private timer: number | null = null;
 
-  constructor(private readonly container: HTMLElement) { }
+  constructor(private readonly container: HTMLElement) {}
 
+  /**
+   * Initializes the result screen and schedules the outcome phase.
+   * @param state - final game state
+   * @param settings - settings of the completed game
+   * @param onBack - callback for returning to the home screen
+   */
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
     const outcome = getGameOutcome(state.scores, settings.players);
     this.dispose();
@@ -44,25 +55,48 @@ export class ResultScreen {
     this.scheduleOutcome(outcome, settings.theme, onBack);
   }
 
+  /**
+   * Cancels any pending outcome transition
+   * and removes the rendered content.
+   */
   dispose(): void {
     if (this.timer !== null) window.clearTimeout(this.timer);
     this.timer = null;
     this.container.replaceChildren();
   }
 
+  /**
+   * Moves keyboard focus to the current result title, if present.
+   */
   private focusTitle(): void {
     this.container.querySelector<HTMLElement>(".result__title")?.focus();
   }
 
+  /**
+   * Initializes the data attributes for state-dependent styling.
+   * @param theme - selected visual theme
+   * @param outcome - calculated game outcome
+   */
   private initializeView(theme: Theme, outcome: GameOutcome): void {
     this.container.dataset.theme = theme;
     this.container.dataset.phase = "game-over";
     this.container.dataset.outcome = outcome;
   }
 
-  private scheduleOutcome(outcome: GameOutcome, theme: Theme, onBack: () => void): void {
+  /**
+   * Schedules the transition to the outcome phase after 1800 ms.
+   * Renders the outcome, registers the back-button handler
+   * and updates keyboard focus.
+   * @param outcome - calculated game outcome
+   * @param theme - selected visual theme
+   * @param onBack - callback for returning to the home screen
+   */
+  private scheduleOutcome(
+    outcome: GameOutcome,
+    theme: Theme,
+    onBack: () => void,
+  ): void {
     this.timer = window.setTimeout(() => {
-
       this.timer = null;
 
       this.container.dataset.phase = "outcome";
@@ -75,6 +109,11 @@ export class ResultScreen {
   }
 }
 
+/**
+ * Generates the game-over markup without modifying the DOM.
+ * @param scores - final player scores
+ * @returns HTML markup for the game-over phase
+ */
 function renderGameOver(scores: Scores): string {
   return `
       <div class="result__content" aria-live="polite">
@@ -90,6 +129,12 @@ function renderGameOver(scores: Scores): string {
     `;
 }
 
+/**
+ * Determines the result title according to the outcome and theme.
+ * @param outcome - calculated game outcome
+ * @param theme - selected visual theme
+ * @returns formatted result title
+ */
 function getOutcomeTitle(outcome: GameOutcome, theme: Theme): string {
   if (outcome === "draw") return "DRAW";
   if (outcome === "solo") return "Game complete";
@@ -103,6 +148,13 @@ function getOutcomeTitle(outcome: GameOutcome, theme: Theme): string {
   return `${winnerName} Player`;
 }
 
+/**
+ * Generates the outcome-specific decorative markup.
+ * Uses a CSS-masked pawn as a fallback for Code Vibes winners.
+ * @param outcome - calculated game outcome
+ * @param theme - selected visual theme
+ * @returns decorative HTML markup or an empty string
+ */
 function renderDecoration(outcome: GameOutcome, theme: Theme): string {
   if (outcome === "solo") return "";
 
@@ -119,6 +171,12 @@ function renderDecoration(outcome: GameOutcome, theme: Theme): string {
   return "";
 }
 
+/**
+ * Composes the outcome screen markup without modifying the DOM.
+ * @param outcome - calculated game outcome
+ * @param theme - selected visual theme
+ * @returns complete HTML markup for the outcome phase
+ */
 function renderOutcome(outcome: GameOutcome, theme: Theme): string {
   const isWinner = outcome === "blue" || outcome === "orange";
   const lead = outcomeLeads[outcome];
