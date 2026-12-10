@@ -1,3 +1,5 @@
 node_modules/
 dist/
 *.pdf
+# Local design references
+/src/assets/images/pop-up/
