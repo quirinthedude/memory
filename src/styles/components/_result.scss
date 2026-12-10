@@ -7,7 +7,6 @@
   overflow: hidden;
 
   &__content {
-    position: relative;
     width: min(100%, 72rem);
     min-height: min(42rem, calc(100svh - 6rem));
     display: flex;
@@ -51,7 +50,8 @@
       width: 1rem;
       height: 0.8rem;
       background: currentColor;
-      mask: url("../../assets/icons/blue_current.svg") center / contain no-repeat;
+      mask: url("../../assets/icons/blue_current.svg") center / contain
+        no-repeat;
     }
   }
 
@@ -65,12 +65,10 @@
   }
 
   &__confetti {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(100vw, 77rem);
+    flex: none;
+    width: 100%;
+    height: auto;
     max-height: 28vh;
-    transform: translateX(-50%);
     object-fit: contain;
     pointer-events: none;
   }
