@@ -11,21 +11,14 @@ type OutcomeTestCase = [
 ];
 
 describe("getGameOutcome", () => {
-  it("returns blue when blue has the higher score", () => {
-    // Arrange
-    const scores = { blue: 5, orange: 3 };
-    const players = 2;
-    // Act
-    const result = getGameOutcome(scores, players);
-    // Assert
-    expect(result).toBe("blue"); //orange failed
-  });
-
   it.each<OutcomeTestCase>([
     [{ blue: 5, orange: 3 }, 2, "blue"],
     [{ blue: 3, orange: 5 }, 2, "orange"],
     [{ blue: 4, orange: 4 }, 2, "draw"],
     [{ blue: 8, orange: 0 }, 1, "solo"],
+    [{ blue: 8, orange: 0 }, 2, "blue"],
+    [{ blue: 0, orange: 8 }, 2, "orange"],
+    [{ blue: 9, orange: 9 }, 2, "draw"],
   ])(
     "with scores %j and %i players returns %s",
     (scores, players, expected) => {
