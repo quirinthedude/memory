@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { getGameOutcome } from "../../src/game/outcome";
 import type { Scores } from "../../src/game/types";
 import type { GameOutcome } from "../../src/game/outcome";
+import type { GameSettings } from "../../src/ui/settings";
 
-type OutcomeTestCase = [Scores, 1 | 2, GameOutcome];
+type OutcomeTestCase = [Scores, GameSettings["players"], GameOutcome];
 
 describe("getGameOutcome", () => {
   it("returns blue when blue has the higher score", () => {
