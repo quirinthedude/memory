@@ -4,7 +4,11 @@ import type { Scores } from "../../src/game/types";
 import type { GameOutcome } from "../../src/game/outcome";
 import type { GameSettings } from "../../src/ui/settings";
 
-type OutcomeTestCase = [Scores, GameSettings["players"], GameOutcome];
+type OutcomeTestCase = [
+  scores: Scores,
+  players: GameSettings["players"],
+  expected: GameOutcome,
+];
 
 describe("getGameOutcome", () => {
   it("returns blue when blue has the higher score", () => {
