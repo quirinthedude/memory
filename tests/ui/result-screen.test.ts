@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ResultScreen } from "../../src/ui/result-screen";
+import type { Mock } from "vitest";
 
+import { ResultScreen } from "../../src/ui/result-screen";
 import type { GameSettings } from "../../src/ui/settings";
 import type { GameState } from "../../src/game/types";
 
@@ -9,7 +10,7 @@ describe("ResultScreen", () => {
   let resultScreen: ResultScreen;
   let state: GameState;
   let settings: GameSettings;
-  let onBack: any;
+  let onBack: Mock<() => void()>;
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -31,7 +32,7 @@ describe("ResultScreen", () => {
       boardSize: "small",
     };
 
-    onBack = vi.fn();
+    onBack = vi.fn<() => void()>;
   });
 
   afterEach(() => {
@@ -49,6 +50,7 @@ describe("ResultScreen", () => {
     // Assert
     const title = container.querySelector(".result__title");
     expect(title?.textContent).toBe("Game over");
+    expect(onBack).not.toHaveBeenCalled();
   });
 
   it("transitions to the outcome phase after exactly 1800ms", () => {
@@ -59,6 +61,8 @@ describe("ResultScreen", () => {
 
     // Assert
     expect(container.dataset.phase).toBe("game-over");
+
+    expect(onBack).not.toHaveBeenCalled();
 
     vi.advanceTimersByTime(1799);
     expect(container.dataset.phase).toBe("game-over");
