@@ -70,4 +70,14 @@ describe("ResultScreen", () => {
     vi.advanceTimersByTime(1);
     expect(container.dataset.phase).toBe("outcome");
   });
+
+  it("calls onBack only when the back button is clicked", () => {
+    resultScreen.show(state, settings, onBack);
+    vi.advanceTimersByTime(1800);
+    const button = container.querySelector<HTMLButtonElement>(".result__back");
+    expect(onBack).not.toHaveBeenCalled();
+    expect(button).not.toBeNull();
+    button?.click();
+    expect(onBack).toHaveBeenCalledOnce();
+  });
 });
