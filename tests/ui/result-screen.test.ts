@@ -80,4 +80,18 @@ describe("ResultScreen", () => {
     button?.click();
     expect(onBack).toHaveBeenCalledOnce();
   });
+
+  it("cancels the pending outcome transition when disposed", () => {
+    resultScreen.show(state, settings, onBack);
+
+    vi.advanceTimersByTime(500);
+
+    resultScreen.dispose();
+
+    expect(container.childElementCount).toBe(0);
+
+    vi.advanceTimersByTime(1300);
+
+    expect(container.childElementCount).toBe(0);
+  });
 });
