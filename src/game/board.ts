@@ -1,5 +1,13 @@
 import type { BoardConfig, MemoryCard } from "./types";
 
+/**
+ * Replaces the board contents with face-down cards in the supplied order.
+ *
+ * @param container - Element that hosts the card grid.
+ * @param config - Board configuration that sets the number of columns.
+ * @param cards - Cards in display order.
+ * @param cardBack - Image source shared by all card backs.
+ */
 export function renderBoard(
   container: HTMLElement,
   config: BoardConfig,
@@ -17,6 +25,13 @@ export function renderBoard(
   }
 }
 
+/**
+ * Assembles both faces of a memory card inside its button.
+ *
+ * @param memoryCard - Card providing the identifiers and front image.
+ * @param cardBack - Image source for the back of the card.
+ * @returns A card button ready to append to the board.
+ */
 function createCardElement(
   memoryCard: MemoryCard,
   cardBack: string,
@@ -35,6 +50,12 @@ function createCardElement(
   return button;
 }
 
+/**
+ * Creates a button with the card identifiers and an initial face-down label.
+ *
+ * @param memoryCard - Card whose ID and pair ID are stored on the button.
+ * @returns A button labeled with the one-based card number.
+ */
 function createButton(memoryCard: MemoryCard): HTMLButtonElement {
   const card = document.createElement("button");
   card.type = "button";
@@ -48,6 +69,13 @@ function createButton(memoryCard: MemoryCard): HTMLButtonElement {
   return card;
 }
 
+/**
+ * Creates a decorative image for one face of a card.
+ *
+ * @param src - Image source for this face.
+ * @param label - Side of the card, used to select its CSS class.
+ * @returns A non-draggable image with empty alternative text.
+ */
 function createImg(src: string, label: "back" | "front"): HTMLImageElement {
   const drawnPicture = document.createElement("img");
   drawnPicture.classList.add("game-board__face", "game-board__face--" + label);
