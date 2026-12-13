@@ -1,13 +1,22 @@
 import type { PlayerId } from "../game/types";
 
+/** Scores and active player displayed in the game header. */
 export interface GameHeaderState {
   scores: Record<PlayerId, number>;
   currentPlayer: PlayerId;
 }
 
+/** Displays both players' scores, indicates whose turn it is, and provides an exit button. */
 export class GameHeader {
   private root: HTMLElement;
 
+  /**
+   * Replaces the container contents with a header showing zero scores and Blue's turn.
+   *
+   * @param container - Element that hosts the game header.
+   * @param theme - Theme name applied to the header.
+   * @param onExit - Callback invoked with the exit button when it is activated.
+   */
   constructor(
     container: HTMLElement,
     theme: string,
@@ -48,6 +57,11 @@ export class GameHeader {
     exit.addEventListener("click", () => onExit(exit));
   }
 
+  /**
+   * Updates both scores and the active player indicator, including its accessible label.
+   *
+   * @param state - Current scores and the player whose turn it is.
+   */
   update(state: GameHeaderState): void {
     for (const player of ["blue", "orange"] as const) {
       this.root.querySelector<HTMLElement>(
