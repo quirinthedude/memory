@@ -1,5 +1,11 @@
 import type { MemoryCard } from "./types";
 
+/**
+ * Builds a deck of pair IDs and shuffles it using the Fisher–Yates algorithm.
+ *
+ * @param pairCount - Number of distinct pairs in the deck.
+ * @returns A shuffled array containing each zero-based pair ID twice.
+ */
 export function createShuffleDeck(pairCount: number): number[] {
   const cards: number[] = [];
 
@@ -20,6 +26,13 @@ export function createShuffleDeck(pairCount: number): number[] {
   return cards;
 }
 
+/**
+ * Initializes a memory card for each deck entry, using its position as the card ID.
+ *
+ * @param deck - Pair IDs in display order.
+ * @param cardFaces - Front image sources indexed by pair ID.
+ * @returns Face-down, unmatched cards in the same order as the deck.
+ */
 export function mapDeckToCards(
   deck: number[],
   cardFaces: readonly string[],
