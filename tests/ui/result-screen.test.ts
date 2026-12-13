@@ -10,7 +10,7 @@ describe("ResultScreen", () => {
   let resultScreen: ResultScreen;
   let state: GameState;
   let settings: GameSettings;
-  let onBack: Mock<() => void()>;
+  let onBack: Mock<() => void>;
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -32,7 +32,7 @@ describe("ResultScreen", () => {
       boardSize: "small",
     };
 
-    onBack = vi.fn<() => void()>;
+    onBack = vi.fn<() => void>();
   });
 
   afterEach(() => {
@@ -46,7 +46,7 @@ describe("ResultScreen", () => {
     // Arrange
 
     // Act
-    resultScreen.show(state, settings, onBack());
+    resultScreen.show(state, settings, onBack);
     // Assert
     const title = container.querySelector(".result__title");
     expect(title?.textContent).toBe("Game over");
