@@ -80,4 +80,20 @@ describe("ResultScreen", () => {
     button?.click();
     expect(onBack).toHaveBeenCalledOnce();
   });
+
+  it("releases the outcome timer on dispose and keeps the container empty", () => {
+    const schedule = vi.spyOn(window, "setTimeout");
+    const cancel = vi.spyOn(window, "clearTimeout");
+    resultScreen.show(state, settings, onBack);
+    const timerIndex = schedule.mock.calls.findIndex(([, delay]) => delay === 1800);
+    expect(timerIndex).toBeGreaterThanOrEqual(0);
+    const timer = schedule.mock.results[timerIndex].value;
+
+    resultScreen.dispose();
+
+    // An empty container alone could still be repopulated by the scheduled callback.
+    expect(cancel).toHaveBeenCalledWith(timer);
+    vi.advanceTimersByTime(1800);
+    expect(container.childElementCount).toBe(0);
+  });
 });
