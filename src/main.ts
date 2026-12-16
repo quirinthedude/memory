@@ -15,6 +15,7 @@ import { initSettings, type GameSettings, type Theme } from "./ui/settings";
 import { GameHeader } from "./ui/game-header";
 import { disposeGame, initializeGame } from "./game/game";
 import { ResultScreen } from "./ui/result-screen";
+import { renderSettings } from "./ui/settings-render";
 
 /** Section IDs used to switch between application views. */
 type View = "home" | "settings" | "game" | "result";
@@ -119,6 +120,7 @@ function initHome(): void {
   const app = document.querySelector<HTMLElement>("#app");
 
   app?.insertAdjacentHTML("afterbegin", renderHome());
+  app?.insertAdjacentHTML("beforeend", renderSettings());
 
   document
     .querySelector("#start-game")
