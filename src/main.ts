@@ -10,19 +10,30 @@ import "@fontsource/klee-one/600.css";
 
 import "./styles/main.scss";
 
+import { renderHome } from "./ui/home-render";
 import { initSettings, type GameSettings, type Theme } from "./ui/settings";
 import { GameHeader } from "./ui/game-header";
 import { disposeGame, initializeGame } from "./game/game";
 import { ResultScreen } from "./ui/result-screen";
 
+/** Section IDs used to switch between application views. */
 type View = "home" | "settings" | "game" | "result";
 
 const resultContainer = document.querySelector<HTMLElement>("#result");
 const resultScreen = resultContainer ? new ResultScreen(resultContainer) : null;
-const quitDialog = document.querySelector<HTMLDialogElement>("#quit-game-dialog");
-const resumeButton = quitDialog?.querySelector<HTMLButtonElement>("#resume-game");
-const quitButton = quitDialog?.querySelector<HTMLButtonElement>("#confirm-quit-game");
+const quitDialog =
+  document.querySelector<HTMLDialogElement>("#quit-game-dialog");
+const resumeButton =
+  quitDialog?.querySelector<HTMLButtonElement>("#resume-game");
+const quitButton =
+  quitDialog?.querySelector<HTMLButtonElement>("#confirm-quit-game");
 
+/**
+ * Shows the selected section and hides the others. Switching away from the
+ * game also closes an open quit dialog.
+ *
+ * @param view - ID of the section to display.
+ */
 function showView(view: View): void {
   if (view !== "game" && quitDialog?.open) quitDialog.close();
   const sections = document.querySelectorAll<HTMLElement>("main > section");
@@ -36,6 +47,7 @@ document
   .querySelector("#start-game")
   ?.addEventListener("click", () => showView("settings"));
 
+/** Cleans up the game and result screen, then returns home and focuses the start button. */
 function returnHome(): void {
   disposeGame();
   resultScreen?.dispose();
@@ -43,12 +55,20 @@ function returnHome(): void {
   document.querySelector<HTMLButtonElement>("#start-game")?.focus();
 }
 
+/**
+ * Opens the quit confirmation dialog with theme-specific button labels.
+ *
+ * @param theme - Active game theme used for the dialog's appearance and labels.
+ * @param trigger - Exit button to focus before opening the dialog so it can regain focus on close.
+ */
 function openQuitDialog(theme: Theme, trigger: HTMLButtonElement): void {
   if (!quitDialog || quitDialog.open || !resumeButton || !quitButton) return;
 
   quitDialog.dataset.theme = theme;
   resumeButton.textContent =
-    theme === "gaming" || theme === "foods" ? "No, back to game" : "Back to game";
+    theme === "gaming" || theme === "foods"
+      ? "No, back to game"
+      : "Back to game";
   quitButton.textContent = theme === "gaming" ? "Yes, quit game" : "Exit game";
   trigger.focus({ preventScroll: true });
   quitDialog.showModal();
@@ -60,6 +80,12 @@ quitButton?.addEventListener("click", () => {
   returnHome();
 });
 
+/**
+ * Starts a game, keeps its header in sync with play, and displays the result
+ * when the game ends.
+ *
+ * @param settings - Options selected on the settings screen for this game.
+ */
 function startGame(settings: GameSettings): void {
   resultScreen?.dispose();
   const game = document.querySelector<HTMLElement>("#game");
