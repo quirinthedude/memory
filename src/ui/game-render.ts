@@ -1,6 +1,6 @@
 export function renderGame(): string {
   return `
-      <section id="game" class="game" hidden>
+      <section id="game" class="game">
         <div id="game-header"></div>
         <div id="game-board"></div>
         <dialog

@@ -11,9 +11,8 @@ export function renderSettings(): string {
     <section
         id="settings"
         class="settings"
-        aria-labelledby="settings-title"
-        hidden
-      >
+        aria-labelledby="settings-title">
+        
         <div class="settings__container">
           <header class="settings__header">
             <h1 id="settings-title">Settings</h1>
