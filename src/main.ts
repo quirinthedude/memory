@@ -24,11 +24,6 @@ type View = "home" | "settings" | "game" | "result";
 
 const app = document.querySelector<HTMLElement>("#app");
 
-app?.insertAdjacentHTML("afterbegin", renderHome());
-app?.insertAdjacentHTML("beforeend", renderSettings());
-app?.insertAdjacentHTML("beforeend", renderGame());
-app?.insertAdjacentHTML("beforeend", renderResult());
-
 let resultScreen: ResultScreen | null = null;
 
 /**
@@ -70,8 +65,6 @@ function showView(view: View): void {
 
 /** Cleans up the game and result screen, then returns home and focuses the start button. */
 function returnHome(): void {
-  disposeGame();
-  resultScreen?.dispose();
   showView("home");
   document.querySelector<HTMLButtonElement>("#start-game")?.focus();
 }
@@ -121,7 +114,7 @@ function initQuitDialog(): void {
  */
 function startGame(settings: GameSettings): void {
   showView("game");
-  resultScreen?.dispose();
+
   const game = document.querySelector<HTMLElement>("#game");
   if (!game) return;
 
