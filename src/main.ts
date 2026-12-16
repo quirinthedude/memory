@@ -43,10 +43,6 @@ function showView(view: View): void {
   });
 }
 
-document
-  .querySelector("#start-game")
-  ?.addEventListener("click", () => showView("settings"));
-
 /** Cleans up the game and result screen, then returns home and focuses the start button. */
 function returnHome(): void {
   disposeGame();
@@ -119,5 +115,16 @@ function startGame(settings: GameSettings): void {
   showView("game");
 }
 
+function initHome(): void {
+  const app = document.querySelector<HTMLElement>("#app");
+
+  app?.insertAdjacentHTML("afterbegin", renderHome());
+
+  document
+    .querySelector("#start-game")
+    ?.addEventListener("click", () => showView("settings"));
+}
+
 // use existing callback
+initHome();
 initSettings(startGame);
