@@ -12,6 +12,8 @@ import "./styles/main.scss";
 
 import { renderHome } from "./ui/home-render";
 import { initSettings, type GameSettings, type Theme } from "./ui/settings";
+import { renderGame } from "./ui/game-render";
+import { renderResult } from "./ui/result-render";
 import { GameHeader } from "./ui/game-header";
 import { disposeGame, initializeGame } from "./game/game";
 import { ResultScreen } from "./ui/result-screen";
@@ -121,6 +123,15 @@ function initHome(): void {
 
   app?.insertAdjacentHTML("afterbegin", renderHome());
   app?.insertAdjacentHTML("beforeend", renderSettings());
+  app?.insertAdjacentHTML("beforeend", renderGame());
+  app?.insertAdjacentHTML("beforeend", renderResult());
+
+  const resultContainer = document.querySelector<HTMLElement>("#result");
+  const resultScreen = resultContainer
+    ? new ResultScreen(resultContainer)
+    : null;
+  const quitDialog =
+    document.querySelector<HTMLDialogElement>("#quit-game-dialog");
 
   document
     .querySelector("#start-game")
