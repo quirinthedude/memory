@@ -134,6 +134,7 @@ function updateSettingsProgress(form: HTMLFormElement): void {
     const element = document.querySelector<HTMLElement>(id);
     if (!element) return;
 
+    element.classList.toggle("is-selected", Boolean(input));
     element.textContent =
       input?.closest("label")?.textContent?.trim() || fallback;
   });

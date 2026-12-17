@@ -81,8 +81,19 @@
     }
 
     input[type="radio"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      border: 1px solid t.$home-bg;
+      border-radius: 50%;
       accent-color: t.$home-bg;
       cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid t.$home-bg;
+        outline-offset: 3px;
+      }
     }
   }
 
@@ -130,6 +141,10 @@
     font-size: 0.875rem;
     white-space: nowrap;
     transition: transform 0.2s ease;
+
+    .is-selected {
+      font-weight: t.$font-bold;
+    }
   }
 
   &__start {
@@ -205,15 +220,35 @@
   }
 
   // Yellow arrow: heading and selected options
-  &__group:first-child legend::after,
-  &__group label:has(input[type="radio"]:checked)::after {
-    content: "";
-    display: inline-block;
-    width: 50px;
-    height: 18px;
-    flex-shrink: 0;
-    margin-left: 0.5rem;
-    background: url("../../assets/icons/line3.svg") center / contain no-repeat;
-    vertical-align: middle;
+  &__group label {
+    &:hover,
+    &:has(input[type="radio"]:checked) {
+      font-weight: t.$font-bold;
+
+      &::after {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      input[type="radio"] {
+        background: radial-gradient(circle, t.$home-bg 40%, transparent 45%);
+      }
+    }
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 50px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-left: 0.5rem;
+      background: url("../../assets/icons/line3.svg") center / contain no-repeat;
+      vertical-align: middle;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    }
   }
 }
