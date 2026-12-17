@@ -58,12 +58,12 @@ export function renderSettings(): string {
                 </legend>
 
                 <label>
-                  <input type="radio" name="players" value="1" />
+                  <input type="radio" name="players" value="blue" />
                   One
                 </label>
 
                 <label>
-                  <input type="radio" name="players" value="2" />
+                  <input type="radio" name="players" value="orange" />
                   Two
                 </label>
               </fieldset>
