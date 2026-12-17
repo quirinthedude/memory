@@ -219,10 +219,6 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
   // Yellow arrow: heading and selected options
   &__group label {
     &:hover,
@@ -253,6 +249,10 @@
       transition:
         opacity 0.2s ease,
         transform 0.2s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 }
