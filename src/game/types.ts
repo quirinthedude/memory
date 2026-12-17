@@ -1,5 +1,3 @@
-import type { GameSettings } from "../ui/settings";
-
 export type BoardSize = "small" | "medium" | "large";
 
 export type PlayerId = "blue" | "orange";
@@ -36,7 +34,6 @@ export interface GameState {
 export interface GameContext {
   state: GameState;
   board: HTMLElement;
-  settings: GameSettings;
   onStateChange: (state: GameState) => void;
   onComplete: (state: GameState) => void;
 }

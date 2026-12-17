@@ -136,9 +136,6 @@
     }
   }
 
-  &[data-phase="outcome"][data-outcome="solo"] .result__title {
-    color: #4dd5bc;
-  }
 
   @media (max-width: 700px) {
     &[data-phase="game-over"] .result__title {
@@ -237,9 +234,6 @@
     color: #ed1b76;
     font-size: clamp(3.5rem, 7vw, 6.25rem);
   }
-  &[data-phase="outcome"][data-outcome="solo"] .result__title {
-    color: #ed1b76;
-  }
 
   &[data-phase="outcome"] .result__decoration {
     height: clamp(11rem, 32vh, 23rem);
@@ -310,9 +304,6 @@
     color: #fd5b4f;
     font-size: clamp(3.5rem, 7vw, 6.25rem);
     text-shadow: 2px 3px 0 white;
-  }
-  &[data-phase="outcome"][data-outcome="solo"] .result__title {
-    color: #fd5b4f;
   }
 }
 
@@ -387,9 +378,5 @@
   &[data-phase="outcome"][data-outcome="draw"] .result__title {
     color: #f3832d;
     font-size: clamp(3.5rem, 7vw, 6.25rem);
-  }
-  &[data-phase="outcome"][data-outcome="solo"] .result__title {
-    color: #f3832d;
-    font-size: min(clamp(2.5rem, 5vw, 4.5rem), 12.5vw);
   }
 }

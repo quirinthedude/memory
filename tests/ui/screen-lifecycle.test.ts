@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import page from "../../index.html?raw";
+import type { PlayerId } from "../../src/game/types";
 
 function element<T extends HTMLElement = HTMLElement>(selector: string): T {
   const found = document.querySelector<T>(selector);
@@ -13,10 +14,10 @@ function expectOnlyScreen(id: string): void {
   expect(sections[0].hasAttribute("hidden")).toBe(false);
 }
 
-function startRound(): void {
+function startRound(startingPlayer: PlayerId = "orange"): void {
   element("#start-game").click();
   element('input[name="theme"][value="gaming"]').click();
-  element('input[name="players"][value="2"]').click();
+  element(`input[name="starting-player"][value="${startingPlayer}"]`).click();
   element('input[name="board-size"][value="small"]').click();
   element("#start-memory-game").click();
 }
@@ -81,19 +82,26 @@ describe("screen lifecycle", () => {
     const game = await import("../../src/game/game");
     const starts = vi.spyOn(game, "initializeGame");
 
-    for (const round of [1, 2]) {
-      startRound();
-      expect(starts).toHaveBeenCalledTimes(round);
+    const startingPlayers = ["blue", "orange"] as const;
+    for (const [index, startingPlayer] of startingPlayers.entries()) {
+      const otherPlayer = startingPlayer === "blue" ? "orange" : "blue";
+      startRound(startingPlayer);
+      expect(starts).toHaveBeenCalledTimes(index + 1);
       expectOnlyScreen("game");
       const section = element("#game");
+      expect(element(".game-header__active").dataset.player).toBe(startingPlayer);
       expect(element('[data-score="blue"]').textContent).toBe("0");
+      expect(element('[data-score="orange"]').textContent).toBe("0");
 
       const score = matchAllPairs();
+      expect(element(`[data-score="${startingPlayer}"]`).textContent).toBe(String(score));
+      expect(element(`[data-score="${otherPlayer}"]`).textContent).toBe("0");
       vi.advanceTimersByTime(500);
 
       expectOnlyScreen("result");
       expect(section.isConnected).toBe(false);
-      expect(element(".result__score--blue span").textContent).toBe(String(score));
+      expect(element(`.result__score--${startingPlayer} span`).textContent).toBe(String(score));
+      expect(element(`.result__score--${otherPlayer} span`).textContent).toBe("0");
       vi.advanceTimersByTime(1800);
       element(".result__back").click();
       expectOnlyScreen("home");
@@ -119,7 +127,7 @@ describe("screen lifecycle", () => {
 
     // Rebuilding the board or discarding the first flip would lose this point.
     expectOnlyScreen("game");
-    expect(element('[data-score="blue"]').textContent).toBe("1");
+    expect(element('[data-score="orange"]').textContent).toBe("1");
   });
 
   it("quits before the final flip finishes without sending the next round to Result", () => {
@@ -143,6 +151,6 @@ describe("screen lifecycle", () => {
 
     expectOnlyScreen("game");
     partner.click();
-    expect(element('[data-score="blue"]').textContent).toBe("1");
+    expect(element('[data-score="orange"]').textContent).toBe("1");
   });
 });

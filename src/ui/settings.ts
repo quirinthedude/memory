@@ -5,7 +5,7 @@ import foods from "../assets/images/previews/foods.svg?url";
 import line2 from "../assets/icons/line2.svg?url";
 import line4 from "../assets/icons/line4.svg?url";
 
-import type { BoardSize } from "../game/types";
+import type { BoardSize, PlayerId } from "../game/types";
 
 export type Theme = "code-vibes" | "gaming" | "da-projects" | "foods";
 // export type BoardSize = "small" | "medium" | "large";
@@ -15,7 +15,7 @@ export type Theme = "code-vibes" | "gaming" | "da-projects" | "foods";
  */
 export interface GameSettings {
   theme: Theme;
-  players: 1 | 2;
+  startingPlayer: PlayerId;
   boardSize: BoardSize;
 }
 
@@ -53,7 +53,7 @@ function readGameSettings(form: HTMLFormElement): GameSettings {
 
   return {
     theme: data.get("theme") as Theme,
-    players: Number(data.get("players")) as 1 | 2,
+    startingPlayer: data.get("starting-player") as PlayerId,
     boardSize: data.get("board-size") as BoardSize,
   };
 }
@@ -106,7 +106,7 @@ function updateSettingsProgress(form: HTMLFormElement): void {
     'input[name="theme"]:checked',
   );
   const player = form.querySelector<HTMLInputElement>(
-    'input[name="players"]:checked',
+    'input[name="starting-player"]:checked',
   );
   const board = form.querySelector<HTMLInputElement>(
     'input[name="board-size"]:checked',
@@ -126,7 +126,7 @@ function updateSettingsProgress(form: HTMLFormElement): void {
 
   const selection = [
     { input: theme, id: "#theme-summary", fallback: "Game theme" },
-    { input: player, id: "#player-summary", fallback: "Player" },
+    { input: player, id: "#player-summary", fallback: "Starting player" },
     { input: board, id: "#board-summary", fallback: "Board size" },
   ];
 

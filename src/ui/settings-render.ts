@@ -50,21 +50,20 @@ export function renderSettings(): string {
                 </label>
               </fieldset>
 
-              <!-- Choose Player -->
+              <!-- Choose starting player -->
               <fieldset class="settings__group">
                 <legend>
-                  <img src="${pawn}" alt="" /> Choose
-                  player
+                  <img src="${pawn}" alt="" /> Choose starting player
                 </legend>
 
                 <label>
-                  <input type="radio" name="players" value="blue" />
-                  One
+                  <input type="radio" name="starting-player" value="blue" />
+                  Blue
                 </label>
 
                 <label>
-                  <input type="radio" name="players" value="orange" />
-                  Two
+                  <input type="radio" name="starting-player" value="orange" />
+                  Orange
                 </label>
               </fieldset>
 
@@ -105,7 +104,7 @@ export function renderSettings(): string {
               <div class="settings__actions">
                 <span id="theme-summary">Game theme</span>
                 <img id="theme" src="${arrow2}" alt="" />
-                <span id="player-summary">Player</span>
+                <span id="player-summary">Starting player</span>
                 <img id="player" src="${arrow2}" alt="" />
                 <span id="board-summary">Board size</span>
 

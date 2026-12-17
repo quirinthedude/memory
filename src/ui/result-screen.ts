@@ -1,4 +1,4 @@
-import type { GameState, PlayerId, Scores } from "../game/types";
+import type { GameState, Scores } from "../game/types";
 import type { GameSettings, Theme } from "./settings";
 import confetti from "../assets/icons/code_vibes/Confetti.svg?url&no-inline";
 import codeVibesScales from "../assets/icons/code_vibes/Scale-cyan.svg?url&no-inline";
@@ -12,7 +12,7 @@ import foodsOrangeWinner from "../assets/icons/food/winner-orange-food.svg?url&n
 import foodsScales from "../assets/icons/food/scale-food.svg?url&no-inline";
 import { getGameOutcome, type GameOutcome } from "../game/outcome";
 
-const decorations: Record<Theme, Record<PlayerId | "draw", string | null>> = {
+const decorations: Record<Theme, Record<GameOutcome, string | null>> = {
   "code-vibes": { blue: null, orange: null, draw: codeVibesScales },
   gaming: { blue: gamingTrophy, orange: gamingTrophy, draw: gamingScales },
   "da-projects": { blue: daBlueWinner, orange: daOrangeWinner, draw: daScales },
@@ -27,7 +27,6 @@ const outcomeLeads: Record<GameOutcome, string> = {
   blue: "The winner is",
   orange: "The winner is",
   draw: "It's a",
-  solo: "All pairs found",
 };
 
 /**
@@ -46,7 +45,7 @@ export class ResultScreen {
    * @param onBack - callback for returning to the home screen
    */
   show(state: GameState, settings: GameSettings, onBack: () => void): void {
-    const outcome = getGameOutcome(state.scores, settings.players);
+    const outcome = getGameOutcome(state.scores);
     this.dispose();
     this.initializeView(settings.theme, outcome);
     this.container.innerHTML = renderGameOver(state.scores);
@@ -137,7 +136,6 @@ function renderGameOver(scores: Scores): string {
  */
 function getOutcomeTitle(outcome: GameOutcome, theme: Theme): string {
   if (outcome === "draw") return "DRAW";
-  if (outcome === "solo") return "Game complete";
 
   const winnerName = outcome === "blue" ? "Blue" : "Orange";
 
@@ -156,8 +154,6 @@ function getOutcomeTitle(outcome: GameOutcome, theme: Theme): string {
  * @returns decorative HTML markup or an empty string
  */
 function renderDecoration(outcome: GameOutcome, theme: Theme): string {
-  if (outcome === "solo") return "";
-
   const image = decorations[theme][outcome];
 
   if (image) {

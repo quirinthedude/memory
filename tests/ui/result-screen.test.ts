@@ -28,7 +28,7 @@ describe("ResultScreen", () => {
 
     settings = {
       theme: "gaming",
-      players: 2,
+      startingPlayer: "blue",
       boardSize: "small",
     };
 

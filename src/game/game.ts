@@ -24,7 +24,7 @@ export function disposeGame(): void {
 /**
  * Disposes of the previous game and sets up a shuffled board for a new game.
  *
- * @param settings - Board size, card theme, and number of players.
+ * @param settings - Board size, card theme, and starting player.
  * @param onStateChange - Called when a player scores or the turn passes to the other player.
  * @param onComplete - Called with the final state after the last pair's flip animation.
  * @returns The new game state, or null if the board element is missing.
@@ -48,7 +48,7 @@ export function initializeGame(
 
   gameState = {
     cards: mapDeckToCards(deck, themeConfig.cardFaces),
-    currentPlayer: "blue",
+    currentPlayer: settings.startingPlayer,
     scores: { blue: 0, orange: 0 },
     flippedCards: [],
     isLocked: false,
@@ -61,7 +61,6 @@ export function initializeGame(
   const context: GameContext = {
     state,
     board,
-    settings,
     onStateChange,
     onComplete,
   };
@@ -146,7 +145,7 @@ function flipCard(
  * @param context - Active game context with both card indices in the turn state.
  */
 function evaluateTurn(context: GameContext): void {
-  const { state, board, settings, onStateChange } = context;
+  const { state } = context;
   const [firstIndex, secondIndex] = state.flippedCards;
   const firstCard = state.cards[firstIndex];
   const secondCard = state.cards[secondIndex];
@@ -193,7 +192,7 @@ function handleMatch(
 
 /**
  * Leaves the mismatched cards visible for one second, then turns them face down
- * and unlocks the board. In a two-player game, the other player takes the next turn.
+ * and unlocks the board. The other player takes the next turn.
  *
  * @param firstCard - First card revealed this turn.
  * @param secondCard - Nonmatching card revealed second.
@@ -208,7 +207,7 @@ function handleMismatch(
   secondIndex: number,
   context: GameContext,
 ): void {
-  const { state, board, settings, onStateChange } = context;
+  const { state, board, onStateChange } = context;
   pendingTimer = window.setTimeout(() => {
     pendingTimer = null;
     if (gameState !== state) return;
@@ -225,11 +224,9 @@ function handleMismatch(
 
     state.flippedCards = [];
 
-    if (settings.players === 2) {
-      state.currentPlayer = state.currentPlayer === "blue" ? "orange" : "blue";
+    state.currentPlayer = state.currentPlayer === "blue" ? "orange" : "blue";
 
-      onStateChange(state);
-    }
+    onStateChange(state);
 
     state.isLocked = false;
   }, 1000);

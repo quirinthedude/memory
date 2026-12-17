@@ -3,7 +3,7 @@ import { disposeGame, initializeGame } from "../../src/game/game";
 import { BOARD_SIZES, type GameState } from "../../src/game/types";
 import type { GameSettings } from "../../src/ui/settings";
 
-const settings: GameSettings = { theme: "gaming", players: 2, boardSize: "small" };
+const settings: GameSettings = { theme: "gaming", startingPlayer: "blue", boardSize: "small" };
 
 function start(overrides: Partial<GameSettings> = {}) {
   const onStateChange = vi.fn<(state: GameState) => void>();
@@ -117,15 +117,15 @@ describe("game", () => {
     expect(game.onComplete).not.toHaveBeenCalled();
   });
 
-  it("keeps the same player and sends no callback for a one-player miss", () => {
-    const game = start({ players: 1 });
+  it("passes the turn to blue when orange starts and misses", () => {
+    const game = start({ startingPlayer: "orange" });
     const second = game.state.cards.findIndex((card) => card.pairId !== game.state.cards[0].pairId);
     game.click(0);
     game.click(second);
     vi.advanceTimersByTime(1000);
     expect(game.state.currentPlayer).toBe("blue");
     expect(game.state.isLocked).toBe(false);
-    expect(game.onStateChange).not.toHaveBeenCalled();
+    expect(game.onStateChange).toHaveBeenCalledTimes(1);
   });
 
   it("awards the next match to orange after a two-player miss", () => {
@@ -212,7 +212,7 @@ describe("game", () => {
     const second = old.state.cards.findIndex((card) => card.pairId !== old.state.cards[0].pairId);
     old.click(0);
     old.click(second);
-    const fresh = start({ players: 1 });
+    const fresh = start({ startingPlayer: "orange" });
     expect(vi.getTimerCount()).toBe(0);
     expect(fresh.state).not.toBe(old.state);
     expect(fresh.state.flippedCards).toEqual([]);
