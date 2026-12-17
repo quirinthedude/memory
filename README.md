@@ -2,7 +2,7 @@
 
 # 🃏 Memory
 
-**A classic matching game. Four visual worlds. One or two players.**
+**A classic matching game. Four visual worlds. Two players.**
 
 A responsive browser game built with vanilla TypeScript and SCSS.
 
@@ -33,11 +33,11 @@ Each theme has its own card artwork, visual styling and themed result screen.
 ## Features
 
 - **Four themes** with live previews in the settings screen.
-- **Solo and local two-player modes** with live scores and turn tracking.
+- **Local two-player games** with live scores and turn tracking.
 - **Three board sizes** with shuffled card pairs.
 - **Responsive layout** that preserves the selected grid dimensions on smaller screens.
 - **Animated cards** and input locking while a mismatched pair is being resolved.
-- **Two-stage result screen** displaying the final score, followed by a winner, draw or solo completion message.
+- **Two-stage result screen** displaying the final score, followed by the winner or a draw.
 - **Quit confirmation** and game lifecycle cleanup, including cancellation of pending timers.
 - **Keyboard-operable controls**, card state labels and focus management on result screens.
 
@@ -49,12 +49,10 @@ Each theme has its own card artwork, visual styling and themed result screen.
 
 ## How to play
 
-1. Select a theme, the number of players and a board size.
+1. Select a theme, the starting player (Blue or Orange) and a board size.
 2. Reveal two cards to find a matching pair.
-3. A match earns one point and lets the current player continue. A mismatch turns both cards face down and passes the turn in two-player mode.
-4. Find all pairs to complete the game. In two-player mode, the higher score wins; equal scores result in a draw.
-
-> **Design decision — first player:** Blue always starts. The game deliberately uses a fixed starting colour rather than introducing an additional player-order setting.
+3. A match earns one point and lets the current player continue. A mismatch turns both cards face down and passes the turn to the other player.
+4. Find all pairs to complete the game. The higher score wins. Equal scores result in a draw.
 
 ## Technology & architecture
 
@@ -81,7 +79,7 @@ src/
 │   ├── deck.ts             # Pair creation and Fisher–Yates shuffle
 │   ├── board.ts            # DOM rendering of cards
 │   ├── game.ts             # Turn logic, scoring and lifecycle
-│   └── outcome.ts          # Winner, draw and solo result calculation
+│   └── outcome.ts          # Winner and draw calculation
 ├── ui/
 │   ├── settings.ts         # Game configuration and preview
 │   ├── game-header.ts      # Scores and active player
